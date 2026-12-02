@@ -1,0 +1,10 @@
+{% extends "payments/base.html" %}
+{% block head %}Mèsi! Peman siksè{% endblock %}
+{% block content %}
+<p class="status-ok">&#10004; Peman an konplete.</p>
+<p><b>Referans:</b> {{ payment.reference }}</p>
+<p><b>Montan:</b> {{ payment.amount }} HTG</p>
+<p><b>Metòd:</b> {{ payment.get_gateway_display }}</p>
+{% if payment.transaction_id %}<p><b>ID Tranzaksyon:</b> {{ payment.transaction_id }}</p>{% endif %}
+<p><a href="/">Fè yon lòt peman</a></p>
+{% endblock %}

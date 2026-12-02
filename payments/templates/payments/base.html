@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Peman MonCash &amp; NatCash{% endblock %}</title>
+  <style>
+    :root { --red:#e31837; --orange:#f26522; --blue:#0072bc; }
+    * { box-sizing:border-box; }
+    body { font-family:'Segoe UI',Arial,sans-serif; background:#f0f2f5; margin:0; }
+    .card { max-width:420px; margin:40px auto; background:#fff; border-radius:12px;
+            box-shadow:0 4px 20px rgba(0,0,0,.12); overflow:hidden; }
+    .card-head { padding:18px 22px; color:#fff; font-weight:700; font-size:18px;
+                 background:linear-gradient(90deg,var(--red),var(--orange)); }
+    .card-body { padding:22px; }
+    label { display:block; margin:14px 0 6px; font-weight:600; color:#333; }
+    input, select { width:100%; padding:11px; border:1px solid #ccc; border-radius:8px; font-size:15px; }
+    button { width:100%; margin-top:20px; padding:13px; border:0; border-radius:8px;
+             background:var(--red); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+    button:hover { background:#c1122c; }
+    .logos { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+    .status-ok { color:#1a7f37; font-weight:700; }
+    .status-ko { color:var(--red); font-weight:700; }
+    .pill { display:inline-block; padding:4px 12px; border-radius:20px; font-size:13px; color:#fff; }
+    .pill.pending{background:#b58900}.pill.redirected{background:var(--blue)}
+    .pill.completed{background:#1a7f37}.pill.failed{background:var(--red)}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-head">{% block head %}Peman Sekirize{% endblock %}</div>
+    <div class="card-body">
+      <div class="logos">
+        <svg width="92" height="30" viewBox="0 0 92 30"><rect width="92" height="30" rx="6" fill="#e31837"/><text x="8" y="20" fill="#fff" font-size="13" font-weight="bold" font-family="Arial">MonCash</text></svg>
+        <svg width="92" height="30" viewBox="0 0 92 30"><rect width="92" height="30" rx="6" fill="#0072bc"/><text x="10" y="20" fill="#fff" font-size="13" font-weight="bold" font-family="Arial">NatCash</text></svg>
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "payments/base.html" %}
+{% block head %}An atant konfimasyon{% endblock %}
+{% block content %}
+<p><b>Referans:</b> {{ payment.reference }}</p>
+<p><b>Montan:</b> {{ payment.amount }} HTG</p>
+<p><b>Estati:</b> <span class="pill {{ payment.status }}" id="st">{{ payment.get_status_display }}</span></p>
+<p id="msg">Nou tcheke si peman an pase... Pa fèmen paj sa a.</p>
+<script>
+  const ref = "{{ payment.reference }}";
+  const timer = setInterval(async () => {
+    const r = await fetch(`/api/status/${ref}/`);
+    const d = await r.json();
+    if (d.status === 'completed') { clearInterval(timer); location.reload(); }
+    if (d.status === 'failed')   { clearInterval(timer); location.reload(); }
+  }, 5000);
+</script>
+{% endblock %}

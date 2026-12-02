@@ -1,0 +1,10 @@
+{% extends "payments/base.html" %}
+{% block head %}Peman echwe{% endblock %}
+{% block content %}
+<p class="status-ko">&#10008; Peman an pa pase.</p>
+<p><b>Referans:</b> {{ payment.reference }}</p>
+<p><b>Montan:</b> {{ payment.amount }} HTG</p>
+<p><b>Estati:</b> <span class="pill {{ payment.status }}">{{ payment.get_status_display }}</span></p>
+{% if error %}<p style="color:#777">{{ error }}</p>{% endif %}
+<p><a href="/">Eseye ankò</a></p>
+{% endblock %}

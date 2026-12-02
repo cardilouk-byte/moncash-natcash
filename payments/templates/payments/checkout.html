@@ -1,0 +1,10 @@
+{% extends "payments/base.html" %}
+{% block title %}Kite peye{% endblock %}
+{% block content %}
+<h3>Chwazi metòd peman</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Kontinye &rarr; Peye</button>
+</form>
+{% endblock %}
